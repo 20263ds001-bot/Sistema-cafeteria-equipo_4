@@ -3,6 +3,7 @@ public class Modulo4_Reportes {
     static int[] historialCantidades = new int[100];
     static double[] historialTotales = new double[100];
     static int totalVentasRealizadas = 0;
+
     public static void registrarVenta(String producto, int cantidad, double total) {
         if (totalVentasRealizadas < historialProductos.length) {
             historialProductos[totalVentasRealizadas] = producto;
@@ -11,7 +12,7 @@ public class Modulo4_Reportes {
             totalVentasRealizadas++;
         }
     }
-}
+
     public static void generarCorteCaja() {
         if (totalVentasRealizadas == 0) {
             System.out.println("No hubo ventas registradas.");
