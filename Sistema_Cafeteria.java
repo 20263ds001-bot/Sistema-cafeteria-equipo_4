@@ -12,8 +12,8 @@ static Scanner sc = new Scanner(System.in);
 // 1. Llamar al subalgoritmo del Módulo 1 que carga el catálogo (REQ-01)
         Modulo1_Catalago.inicializarCatalogo();
         
-        //2. Llamar al subalgoritmo que carga las existencias iniciales:
-        // inicializarExistencias();
+// 2. Módulo 2 listo: carga el inventario inicial de los 20 productos (REQ-04)
+        Modulo2_Inventario.inicializarExistencias();
         
         int opcion = 0;
         do {
@@ -40,8 +40,8 @@ static Scanner sc = new Scanner(System.in);
                     break;
 
                 case 3:
-                    // Conectar aquí con Módulo 2 (REQ-04)
-                    System.out.println(">> Pendiente de conectar: Modulo2_Inventario.consultarInventario()");
+                   // Módulo 2 (REQ-04) - YA FUNCIONANDO
+                    Modulo2_Inventario.consultarInventario();
                     break;
 
                 case 4:
