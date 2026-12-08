@@ -9,11 +9,55 @@ static Scanner sc = new Scanner(System.in);
     // LÍDER: MENÚ PRINCIPAL Y ORQUESTACIÓN (REQ-08, REQ-09)
     // =========================================================
     public static void main(String[] args) {
-// Llamar al subalgoritmo que carga los datos del catálogo:
-        // inicializarCatalogo();
+// 1. Llamar al subalgoritmo del Módulo 1 que carga el catálogo (REQ-01)
+        Modulo1_Catalago.inicializarCatalogo();
         
-        // Llamar al subalgoritmo que carga las existencias iniciales:
+        //2. Llamar al subalgoritmo que carga las existencias iniciales:
         // inicializarExistencias();
+        
+        int opcion = 0;
+        do {
+            System.out.println("\n==========================================");
+            System.out.println("     SISTEMA DE CAFETERÍA - EQUIPO 4      ");
+            System.out.println("==========================================");
+            System.out.println("1. Consultar menú y precios");
+            System.out.println("2. Realizar una venta");
+            System.out.println("3. Consultar inventario disponible");
+            System.out.println("4. Corte de caja y salir");
+            System.out.println("==========================================");
+            System.out.print("Elige una opción: ");
+            opcion = sc.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    // Llamada directa al subalgoritmo del Módulo 1 (REQ-02)
+                    Modulo1_Catalago.mostrarMenu();
+                    break;
+
+                case 2:
+                    // Conectar aquí con Módulo 3 (REQ-03, REQ-07)
+                    System.out.println(">> Pendiente de conectar: Modulo3_Ventas.realizarVenta()");
+                    break;
+
+                case 3:
+                    // Conectar aquí con Módulo 2 (REQ-04)
+                    System.out.println(">> Pendiente de conectar: Modulo2_Inventario.consultarInventario()");
+                    break;
+
+                case 4:
+                    // Conectar aquí con Módulo 4 antes de cerrar (REQ-05, REQ-06)
+                    System.out.println(">> Generando corte de caja final... ¡Hasta luego!");
+                    break;
+
+                default:
+                    System.out.println("Opción no válida. Intenta del 1 al 4.");
+                    break;
+            }
+
+        } while (opcion != 4);
+
+        sc.close();
+    }
 
         // Ciclo do-while / switch para llamar a los subalgoritmos:
         // - mostrarMenu() -> Módulo 1
@@ -26,6 +70,9 @@ static Scanner sc = new Scanner(System.in);
     // =========================================================
     // Subalgoritmo para inicializar los arreglos productos y precios
     // Subalgoritmo para mostrar el menú en consola
+
+
+    
 
     // =========================================================
     // MÓDULO 2 (INTEGRANTE 2): EXISTENCIAS E INVENTARIO (REQ-04, REQ-07)
