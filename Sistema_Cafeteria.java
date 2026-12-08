@@ -36,7 +36,7 @@ static Scanner sc = new Scanner(System.in);
 
                 case 2:
                     // Conectar aquí con Módulo 3 (REQ-03, REQ-07)
-                    System.out.println(">> Pendiente de conectar: Modulo3_Ventas.realizarVenta()");
+                    Modulo3_Ventas.realizarVenta(sc);
                     break;
 
                 case 3:
@@ -46,7 +46,8 @@ static Scanner sc = new Scanner(System.in);
 
                 case 4:
                     // Conectar aquí con Módulo 4 antes de cerrar (REQ-05, REQ-06)
-                    System.out.println(">> Generando corte de caja final... ¡Hasta luego!");
+                    Modulo4_Reportes.generarCorteCaja();
+                    System.out.println("¡Hasta luego!");
                     break;
 
                 default:
