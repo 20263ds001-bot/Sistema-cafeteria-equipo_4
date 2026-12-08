@@ -88,7 +88,7 @@ static Scanner sc = new Scanner(System.in);
     // MÓDULO 4 (INTEGRANTE 4): HISTORIAL EN MEMORIA Y CORTE DE CAJA (REQ-05, REQ-06)
     // =========================================================
     // Arreglo de historial, subalgoritmo para guardar cada venta y generar reporte final
-}
+
 
 
 
