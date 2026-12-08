@@ -64,7 +64,7 @@ static Scanner sc = new Scanner(System.in);
         // - realizarVenta() -> Módulo 3
         // - consultarInventario() -> Módulo 2
         // - generarReporte() -> Módulo 4
-}
+
     // =========================================================
     // MÓDULO 1 (INTEGRANTE 1): CATÁLOGO Y CONSULTA DE MENÚ (REQ-01, REQ-02)
     // =========================================================
@@ -88,7 +88,4 @@ static Scanner sc = new Scanner(System.in);
     // MÓDULO 4 (INTEGRANTE 4): HISTORIAL EN MEMORIA Y CORTE DE CAJA (REQ-05, REQ-06)
     // =========================================================
     // Arreglo de historial, subalgoritmo para guardar cada venta y generar reporte final
-
-
-
-
+}
