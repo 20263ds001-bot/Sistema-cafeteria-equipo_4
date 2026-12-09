@@ -23,7 +23,8 @@ static Scanner sc = new Scanner(System.in);
             System.out.println("1. Consultar menú y precios");
             System.out.println("2. Realizar una venta");
             System.out.println("3. Consultar inventario disponible");
-            System.out.println("4. Corte de caja y salir");
+            System.out.println("4. Alertas Inventario");
+            System.out.println("5. Corte de caja y salir");
             System.out.println("==========================================");
             System.out.print("Elige una opción: ");
             opcion = sc.nextInt();
@@ -43,8 +44,14 @@ static Scanner sc = new Scanner(System.in);
                    // Módulo 2 (REQ-04) - YA FUNCIONANDO
                     Modulo2_Inventario.consultarInventario();
                     break;
+                    
+                 case 4:
+                    // Módulo 5 (REQ-10) - Alertas y valor del inventario 
+                   
+                    break;
+                break;
 
-                case 4:
+                case 5:
                     // Conectar aquí con Módulo 4 antes de cerrar (REQ-05, REQ-06)
                     Modulo4_Reportes.generarCorteCaja();
                     System.out.println("¡Hasta luego!");
@@ -65,15 +72,14 @@ static Scanner sc = new Scanner(System.in);
         // - realizarVenta() -> Módulo 3
         // - consultarInventario() -> Módulo 2
         // - generarReporte() -> Módulo 4
-
+        // - generarAlertasInventario() -> Módulo 5 
+    
     // =========================================================
     // MÓDULO 1 (INTEGRANTE 1): CATÁLOGO Y CONSULTA DE MENÚ (REQ-01, REQ-02)
     // =========================================================
     // Subalgoritmo para inicializar los arreglos productos y precios
     // Subalgoritmo para mostrar el menú en consola
 
-
-    
 
     // =========================================================
     // MÓDULO 2 (INTEGRANTE 2): EXISTENCIAS E INVENTARIO (REQ-04, REQ-07)
@@ -89,4 +95,9 @@ static Scanner sc = new Scanner(System.in);
     // MÓDULO 4 (INTEGRANTE 4): HISTORIAL EN MEMORIA Y CORTE DE CAJA (REQ-05, REQ-06)
     // =========================================================
     // Arreglo de historial, subalgoritmo para guardar cada venta y generar reporte final
+
+    // =========================================================
+    // MÓDULO 5 (INTEGRANTE 5): ALERTAS Y VALOR DEL INVENTARIO (REQ-10)
+    // =========================================================
+    // Subalgoritmo para revisar agotados, stock bajo (menos de 80) y valor total del inventario
 }
