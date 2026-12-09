@@ -62,7 +62,7 @@ static Scanner sc = new Scanner(System.in);
                     break;
             }
 
-        } while (opcion != 4);
+        } while (opcion != 5);
 
         sc.close();
     }
