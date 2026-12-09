@@ -47,7 +47,7 @@ static Scanner sc = new Scanner(System.in);
                     
                  case 4:
                     // Módulo 5 (REQ-10) - Alertas y valor del inventario 
-                   
+                   Modulo5_AlertasInventario.generarAlertasInventario();
                     break;
                 break;
 
