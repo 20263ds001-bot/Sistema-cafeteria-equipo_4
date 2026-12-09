@@ -49,7 +49,7 @@ static Scanner sc = new Scanner(System.in);
                     // Módulo 5 (REQ-10) - Alertas y valor del inventario 
                    Modulo5_AlertasInventario.generarAlertasInventario();
                     break;
-                break;
+        
 
                 case 5:
                     // Conectar aquí con Módulo 4 antes de cerrar (REQ-05, REQ-06)
