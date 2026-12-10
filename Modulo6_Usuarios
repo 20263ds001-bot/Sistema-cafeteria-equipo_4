@@ -1,0 +1,130 @@
+import java.util.Scanner;
+
+public class Modulo6_Usuarios {
+
+    // Arreglos paralelos para almacenar usuarios (mismo estilo que el resto del sistema)
+    static String[] usuarios = new String[50];
+    static String[] contrasenas = new String[50];
+    static int totalUsuarios = 0;
+
+    // Usuario que está actualmente en sesión (null si nadie ha iniciado sesión)
+    static String usuarioActual = null;
+
+    // Inicializa con un usuario administrador por defecto
+    public static void inicializarUsuarios() {
+        usuarios[0] = "admin";
+        contrasenas[0] = "admin123";
+        totalUsuarios = 1;
+    }
+
+    // Registrar un nuevo usuario
+    public static void registrarUsuario(Scanner sc) {
+        if (totalUsuarios >= usuarios.length) {
+            System.out.println("No se pueden registrar más usuarios. Límite alcanzado.");
+            return;
+        }
+
+        System.out.println("\n==========================================");
+        System.out.println("         REGISTRO DE USUARIO              ");
+        System.out.println("==========================================");
+
+        // Limpiar buffer por si quedó un enter pendiente
+        sc.nextLine();
+
+        System.out.print("Ingresa el nombre de usuario: ");
+        String nombre = sc.nextLine().trim();
+
+        if (nombre.isEmpty()) {
+            System.out.println("El nombre de usuario no puede estar vacío. Registro cancelado.");
+            return;
+        }
+
+        // Verificar si el usuario ya existe
+        for (int i = 0; i < totalUsuarios; i++) {
+            if (usuarios[i].equalsIgnoreCase(nombre)) {
+                System.out.println("Ese nombre de usuario ya está registrado. Intenta con otro.");
+                return;
+            }
+        }
+
+        System.out.print("Ingresa la contraseña: ");
+        String contrasena = sc.nextLine().trim();
+
+        if (contrasena.isEmpty()) {
+            System.out.println("La contraseña no puede estar vacía. Registro cancelado.");
+            return;
+        }
+
+        // Guardar el nuevo usuario
+        usuarios[totalUsuarios] = nombre;
+        contrasenas[totalUsuarios] = contrasena;
+        totalUsuarios++;
+
+        System.out.println("¡Usuario \"" + nombre + "\" registrado con éxito!");
+        System.out.println("==========================================\n");
+    }
+
+    // Iniciar sesión
+    public static boolean iniciarSesion(Scanner sc) {
+        System.out.println("\n==========================================");
+        System.out.println("           INICIAR SESIÓN                 ");
+        System.out.println("==========================================");
+
+        sc.nextLine(); // limpiar buffer
+
+        System.out.print("Usuario: ");
+        String nombre = sc.nextLine().trim();
+
+        System.out.print("Contraseña: ");
+        String contrasena = sc.nextLine().trim();
+
+        for (int i = 0; i < totalUsuarios; i++) {
+            if (usuarios[i].equalsIgnoreCase(nombre) && contrasenas[i].equals(contrasena)) {
+                usuarioActual = usuarios[i];
+                System.out.println("¡Bienvenido/a, " + usuarioActual + "!");
+                System.out.println("==========================================\n");
+                return true;
+            }
+        }
+
+        System.out.println("Usuario o contraseña incorrectos.");
+        System.out.println("==========================================\n");
+        return false;
+    }
+
+    // Cerrar sesión
+    public static void cerrarSesion() {
+        if (usuarioActual != null) {
+            System.out.println("Sesión de \"" + usuarioActual + "\" cerrada.");
+            usuarioActual = null;
+        } else {
+            System.out.println("No hay ninguna sesión activa.");
+        }
+    }
+
+    // Consultar si hay alguien logueado
+    public static boolean haySesionActiva() {
+        return usuarioActual != null;
+    }
+
+    // Mostrar el usuario actual
+    public static String getUsuarioActual() {
+        return usuarioActual;
+    }
+
+    // Listar usuarios registrados (opcional, para verificar)
+    public static void listarUsuarios() {
+        System.out.println("\n==========================================");
+        System.out.println("       USUARIOS REGISTRADOS               ");
+        System.out.println("==========================================");
+
+        if (totalUsuarios == 0) {
+            System.out.println("No hay usuarios registrados.");
+        } else {
+            for (int i = 0; i < totalUsuarios; i++) {
+                System.out.println((i + 1) + ". " + usuarios[i]);
+            }
+        }
+        System.out.println("==========================================\n");
+    }
+}
