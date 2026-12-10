@@ -2,18 +2,15 @@ import java.util.Scanner;
 
 public class Modulo6_Usuarios {
 
-    // Arreglos paralelos para almacenar usuarios (mismo estilo que el resto del sistema)
     static String[] usuarios = new String[50];
     static String[] contrasenas = new String[50];
     static int totalUsuarios = 0;
 
-    // Usuario que está actualmente en sesión (null si nadie ha iniciado sesión)
     static String usuarioActual = null;
 
-    // Inicializa con un usuario administrador por defecto
     public static void inicializarUsuarios() {
-        usuarios[0] = "admin";
-        contrasenas[0] = "admin123";
+        usuarios[0] = "usuario";
+        contrasenas[0] = "usuario123";
         totalUsuarios = 1;
     }
 
@@ -28,7 +25,6 @@ public class Modulo6_Usuarios {
         System.out.println("         REGISTRO DE USUARIO              ");
         System.out.println("==========================================");
 
-        // Limpiar buffer por si quedó un enter pendiente
         sc.nextLine();
 
         System.out.print("Ingresa el nombre de usuario: ");
@@ -92,7 +88,6 @@ public class Modulo6_Usuarios {
         return false;
     }
 
-    // Cerrar sesión
     public static void cerrarSesion() {
         if (usuarioActual != null) {
             System.out.println("Sesión de \"" + usuarioActual + "\" cerrada.");
@@ -102,7 +97,6 @@ public class Modulo6_Usuarios {
         }
     }
 
-    // Consultar si hay alguien logueado
     public static boolean haySesionActiva() {
         return usuarioActual != null;
     }
